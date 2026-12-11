@@ -37,36 +37,261 @@
         .booking-button i { font-size: 1.2rem; }
         .booking-help {
             margin-top: .75rem;
-            color: #e4e4e7;
+            margin-inline: auto;
+            max-width: 38ch;
+            color: #ffc2cc;
             font-size: .875rem;
+            font-weight: 500;
             line-height: 1.5;
             text-align: center;
+        }
+        #booking-form { display: grid; gap: 1.5rem; }
+        .booking-progress, .booking-step-actions { display: none; }
+        @media (max-width: 639px) {
+            #booking-form[data-mobile-step] .booking-progress,
+            #booking-form[data-mobile-step] .booking-step-actions { display: block; }
+            #booking-form[data-mobile-step="schedule"] :is([data-booking-part="contact"], #booking-back, #booking-submit),
+            #booking-form[data-mobile-step="contact"] :is([data-booking-part="schedule"], #booking-next) { display: none; }
+        }
+        .booking-progress-title {
+            margin-bottom: .55rem;
+            scroll-margin-top: 5rem;
+            color: #f3dde0;
+            font-size: .875rem;
+            font-weight: 600;
+        }
+        .booking-progress-track {
+            overflow: hidden;
+            height: 3px;
+            border-radius: 999px;
+            background: #ffffff33;
+        }
+        .booking-progress-track::before {
+            display: block;
+            width: 50%;
+            height: 100%;
+            border-radius: inherit;
+            background: #ff5468;
+            content: '';
+        }
+        #booking-form[data-mobile-step="contact"] .booking-progress-track::before { width: 100%; }
+        #booking-back {
+            min-height: 44px;
+            padding-inline: .65rem;
+            border-radius: .5rem;
+            color: #ffc7ce;
+            font-size: .875rem;
+            font-weight: 600;
+        }
+        .ticket-trigger {
+            position: fixed;
+            z-index: 40;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            min-height: 46px;
+            padding: .7rem 1rem;
+            border: 1px solid #ff82916b;
+            border-radius: 999px;
+            background: #241216;
+            box-shadow: 0 6px 24px #0008;
+            color: #ffe9eb;
+            font-size: .875rem;
+            font-weight: 700;
+        }
+        .ticket-trigger:hover { background: #3a171f; }
+        .ticket-trigger i { color: #ff7084; }
+        .ticket-trigger:focus-visible, #booking-back:focus-visible, .ticket-close:focus-visible {
+            outline: 2px solid #ffc3ca;
+            outline-offset: 3px;
+        }
+        .ticket-dialog {
+            width: min(28rem, calc(100% - 2rem));
+            margin: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #f9eef0;
+        }
+        .ticket-dialog::backdrop { background: #000b; }
+        .ticket-slot {
+            position: relative;
+            z-index: 1;
+            height: 1rem;
+            border: 1px solid #ff82916b;
+            border-radius: .5rem;
+            background: linear-gradient(#39262d, #24191f);
+        }
+        .ticket-slot::after {
+            position: absolute;
+            inset: 50% .65rem auto;
+            height: 2px;
+            border-radius: 999px;
+            background: #f95369;
+            box-shadow: 0 0 8px #ff4769a8;
+            opacity: .55;
+            content: '';
+        }
+        .ticket-window {
+            margin-inline: .4rem;
+            overflow: hidden;
+            overflow: clip;
+            border-radius: 0 0 1.15rem 1.15rem;
+        }
+        .ticket-paper {
+            overflow: hidden;
+            border: 1px solid #ff82916b;
+            border-top: 0;
+            border-radius: inherit;
+            background: #1a151a;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .ticket-dialog[open] .ticket-slot::after { animation: ticket-slot-light .55s ease-out both; }
+            .ticket-dialog[open] .ticket-paper { animation: ticket-print .46s cubic-bezier(.2, .72, .24, 1) .08s both; }
+        }
+        @keyframes ticket-slot-light {
+            0% { opacity: .38; }
+            15%, 65% { opacity: 1; }
+            100% { opacity: .55; }
+        }
+        @keyframes ticket-print {
+            from { transform: translateY(-102%); }
+            to { transform: translateY(0); }
+        }
+        .ticket-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            padding: .7rem 1rem .7rem 1.2rem;
+            border-bottom: 1px dashed #ff82916b;
+            background: #351820;
+        }
+        .ticket-header h2 { color: #ffe3e7; font-weight: 700; }
+        .ticket-close {
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: .6rem;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+        .ticket-close:hover { background: #ffffff1c; }
+        .ticket-summary { display: grid; gap: 1rem; margin: 0; padding: 1.2rem; }
+        .ticket-summary dt { margin-bottom: .2rem; color: #e9aeb7; font-size: .8rem; }
+        .ticket-summary dd { margin: 0; color: #fff2f4; font-size: 1rem; font-weight: 600; }
+        @media (max-width: 639px) {
+            .ticket-dialog { margin-bottom: max(1rem, env(safe-area-inset-bottom)); }
+        }
+        .reservation-field { min-width: 0; }
+        .reservation-field > label {
+            display: block;
+            margin-bottom: .55rem;
+            color: #ffc2cc;
+            font-size: .875rem;
+            font-weight: 600;
+        }
+        .field-surface {
+            position: relative;
+            min-width: 0;
+            border: 1px solid #ffffff36;
+            border-radius: .95rem;
+            background: linear-gradient(160deg, #24252cee, #121217f2 72%);
+            box-shadow: inset 0 1px 0 #ffffff14, 0 4px 12px #0003;
+            color-scheme: dark;
+        }
+        .field-surface:hover { border-color: #ffffff61; }
+        .field-surface:focus-within {
+            border-color: #ec5663;
+            box-shadow: inset 0 1px 0 #ffffff18, 0 0 0 2px #ec566330;
+        }
+        .field-control {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 54px;
+            padding: .85rem 1rem;
+            border-radius: inherit;
+            background: transparent;
+            color: #fff2f4;
+            font-size: 1rem;
+            outline: none;
+        }
+        .field-control::placeholder { color: #c2aab0; opacity: 1; }
+        .field-control:is([type="date"], [type="time"], [type="tel"]) { font-variant-numeric: tabular-nums; }
+        .field-control::-webkit-calendar-picker-indicator {
+            filter: brightness(0) saturate(100%) invert(73%) sepia(32%) saturate(826%) hue-rotate(301deg) brightness(106%) contrast(104%);
+            cursor: pointer;
+        }
+        .phone-field { display: flex; align-items: center; }
+        .phone-field .field-control { flex: 1; }
+        .phone-prefix {
+            padding-inline: .9rem;
+            border-inline-end: 1px solid #ffffff29;
+            color: #ffc2cc;
+            font-size: .875rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        textarea.field-control { resize: vertical; }
+        @property --field-orbit {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 35deg;
+        }
+        @supports (mask-composite: exclude) {
+            @media (prefers-reduced-motion: no-preference) {
+                .field-surface:focus-within::after {
+                    position: absolute;
+                    inset: -1px;
+                    padding: 1.5px;
+                    border-radius: inherit;
+                    background: conic-gradient(from var(--field-orbit), transparent 65%, #b90b26 83%, #ff5468 95%, #ffd7dc);
+                    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                    mask-composite: exclude;
+                    pointer-events: none;
+                    content: '';
+                    animation: field-orbit-lap .95s linear both;
+                }
+            }
+        }
+        @keyframes field-orbit-lap {
+            0% { --field-orbit: 35deg; opacity: 0; }
+            16%, 76% { opacity: 1; }
+            100% { --field-orbit: 395deg; opacity: 0; }
         }
         .driver-stepper {
             display: grid;
             grid-template-columns: 44px minmax(0, 1fr) 44px;
             min-height: 52px;
-            border: 1px solid #ffffff38;
-            border-radius: .9rem;
-            background-color: #111116c9;
         }
         .driver-stepper button {
             border-radius: .75rem;
+            color: #ffc2cc;
             font-size: 1.3rem;
             font-weight: 600;
         }
         .driver-stepper button:disabled { opacity: .38; }
-        .driver-stepper button:not(:disabled):hover { background-color: #ffffff16; }
-        .driver-stepper :focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
-        .reservation-content .driver-stepper input {
+        .driver-stepper button:not(:disabled):hover { background-color: #a52b4444; }
+        .driver-stepper button:focus-visible { outline: 2px solid #ff9aa5; outline-offset: -4px; }
+        .driver-stepper input {
             width: 100%;
             min-width: 0;
             background: transparent;
+            color: #fff2f4;
             text-align: center;
             appearance: textfield;
+            outline: none;
         }
         .driver-stepper input::-webkit-inner-spin-button,
         .driver-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+        .driver-note {
+            margin-top: .5rem;
+            color: #e8a9b4;
+            font-size: .75rem;
+            line-height: 1.4;
+        }
         .reservation-stage { position: relative; isolation: isolate; }
         .hero-media {
             position: absolute;
@@ -84,20 +309,45 @@
             background: linear-gradient(180deg, #0002, #0003 16%, #000c 62%, #000);
         }
         .reservation-content { padding-top: clamp(10.5rem, 44vw, 17rem); }
-        .reservation-content label { color: #e4e4e7; }
-        .reservation-content input:not([type="tel"]), .reservation-content textarea, .phone-field {
-            background-color: #111116c9;
-        }
         .reservation-heading, .hero-heading {
             font-family: 'Inter', system-ui, sans-serif;
             font-weight: 700;
             font-style: normal;
             line-height: 1.22;
-            letter-spacing: -.018em;
-            text-shadow: 0 2px 12px #000;
+            text-wrap: balance;
         }
-        .hero-heading { font-size: clamp(1.1rem, 3.4vw, 1.5rem); }
-        .reservation-heading { font-size: clamp(1.65rem, 5vw, 2.5rem); }
+        .hero-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .65rem;
+            color: #ffabb5;
+            font-size: clamp(.9rem, 2.9vw, 1.125rem);
+            text-shadow: 0 2px 9px #000;
+        }
+        .hero-heading::before, .hero-heading::after {
+            flex: 0 0 clamp(.8rem, 4vw, 1.6rem);
+            height: 2px;
+            transform: skewX(-25deg);
+            background: #fa4d64;
+            content: '';
+        }
+        .reservation-heading {
+            color: #ffb0ba;
+            font-size: clamp(1.9rem, 5.2vw, 3rem);
+            letter-spacing: -.04em;
+        }
+        @supports (background-clip: text) {
+            .reservation-heading {
+                background: linear-gradient(115deg, #ffdfdd 13%, #ffadb6 53%, #ff8191 92%);
+                background-clip: text;
+                color: transparent;
+            }
+        }
+        @media (forced-colors: active) {
+            .reservation-heading { color: CanvasText; }
+            .field-surface:focus-within { outline: 2px solid Highlight; }
+        }
         .video-toggle {
             position: absolute;
             z-index: 1;
@@ -303,65 +553,81 @@
         <button id="video-toggle" class="video-toggle" type="button" aria-controls="hero-video" aria-label="Videonu oynat">
             <i class="fa-solid fa-play" aria-hidden="true"></i>
         </button>
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-24">
             <div class="reservation-content max-w-2xl mx-auto min-[920px]:ml-0">
                 <p id="hero-alert" class="hero-heading text-center mb-2">Karting trekində sizi gözləyirik!</p>
                 <div id="form-container">
                     <h2 id="form-title" class="reservation-heading text-center mb-6 sm:mb-10">Rezervasiya edin</h2>
 
-                    <form onsubmit="handleSubmit(event)" class="space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label id="lbl-name" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Ad Soyad</label>
-                                <input type="text" id="full-name" required placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                    <form id="booking-form" onsubmit="handleSubmit(event)">
+                        <div class="booking-progress">
+                            <h3 id="booking-step-title" class="booking-progress-title" tabindex="-1">Tarix, saat və sürücülər</h3>
+                            <div class="booking-progress-track" aria-hidden="true"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-booking-part="contact">
+                            <div class="reservation-field">
+                                <label id="lbl-name" for="full-name">Ad Soyad</label>
+                                <div class="field-surface">
+                                    <input type="text" id="full-name" autocomplete="name" class="field-control" required>
+                                </div>
                             </div>
-                            <div>
-                                <label id="lbl-phone" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Mobil Nömrə</label>
-                                <div class="phone-field flex rounded-2xl overflow-hidden border border-white/10 focus-within:border-[#e30613]" dir="ltr">
-                                    <span class="bg-white/5 px-4 sm:px-6 flex items-center text-lg text-white/60 font-medium">+994</span>
-                                    <input type="tel" id="phone" required placeholder="000000" class="min-w-0 flex-1 bg-white/5 px-4 py-4 text-lg focus:outline-none">
+                            <div class="reservation-field">
+                                <label id="lbl-phone" for="phone">Mobil Nömrə</label>
+                                <div class="phone-field field-surface" dir="ltr">
+                                    <span id="phone-country-code" class="phone-prefix">+994</span>
+                                    <input type="tel" id="phone" placeholder="000000" aria-describedby="phone-country-code" class="field-control" required>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 sm:gap-6">
-                            <div>
-                                <label id="lbl-date" for="date" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Tarix</label>
-                                <input type="date" id="date" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                        <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 sm:gap-6" data-booking-part="schedule">
+                            <div class="reservation-field">
+                                <label id="lbl-date" for="date">Tarix</label>
+                                <div class="field-surface">
+                                    <input type="date" id="date" class="field-control" required>
+                                </div>
                             </div>
-                            <div>
-                                <label id="lbl-time" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Saat</label>
-                                <input type="time" id="time" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                            <div class="reservation-field">
+                                <label id="lbl-time" for="time">Saat</label>
+                                <div class="field-surface">
+                                    <input type="time" id="time" class="field-control" required>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-6">
-                            <div>
-                                <label id="lbl-adult" for="adults" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Böyük</label>
-                                <div class="driver-stepper" dir="ltr">
+                        <div class="grid grid-cols-2 gap-6" data-booking-part="schedule">
+                            <div class="reservation-field">
+                                <label id="lbl-adult" for="adults">Böyük</label>
+                                <div class="driver-stepper field-surface" dir="ltr">
                                     <button type="button" aria-label="Böyük sayını azalt" data-step="down" disabled>−</button>
                                     <input type="number" id="adults" min="1" value="1" inputmode="numeric" required aria-describedby="note-adult">
                                     <button type="button" aria-label="Böyük sayını artır" data-step="up">+</button>
                                 </div>
-                                <p id="note-adult" class="text-[10px] text-white/40 mt-2 leading-tight italic">Max: 200 sm / 120 kq</p>
+                                <p id="note-adult" class="driver-note">Max: 200 sm / 120 kq</p>
                             </div>
-                            <div>
-                                <label id="lbl-child" for="children" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Uşaq</label>
-                                <div class="driver-stepper" dir="ltr">
+                            <div class="reservation-field">
+                                <label id="lbl-child" for="children">Uşaq</label>
+                                <div class="driver-stepper field-surface" dir="ltr">
                                     <button type="button" aria-label="Uşaq sayını azalt" data-step="down" disabled>−</button>
                                     <input type="number" id="children" min="0" value="0" inputmode="numeric" required aria-describedby="note-child">
                                     <button type="button" aria-label="Uşaq sayını artır" data-step="up">+</button>
                                 </div>
-                                <p id="note-child" class="text-[10px] text-white/40 mt-2 leading-tight italic">Min: 10 yaş / 140 sm</p>
+                                <p id="note-child" class="driver-note">Min: 10 yaş / 140 sm</p>
                             </div>
                         </div>
 
-                        <div>
-                            <label id="lbl-note" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Əlavə Qeyd</label>
-                            <textarea id="notes" rows="3" placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613] resize-none"></textarea>
+                        <div class="reservation-field" data-booking-part="contact">
+                            <label id="lbl-note" for="notes">Əlavə Qeyd</label>
+                            <div class="field-surface">
+                                <textarea id="notes" rows="3" class="field-control"></textarea>
+                            </div>
                         </div>
 
-                        <div>
+                        <div class="booking-step-actions">
+                            <button type="button" id="booking-next" class="booking-button">Davam et</button>
+                            <button type="button" id="booking-back">Geri</button>
+                        </div>
+                        <div id="booking-submit">
                             <button type="submit" class="booking-button" aria-describedby="booking-help">
                                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                                 <span id="btn-text">WhatsApp ilə bron et</span>
@@ -381,6 +647,32 @@
             </div>
         </div>
     </main>
+
+    <button id="ticket-trigger" class="ticket-trigger" type="button" aria-haspopup="dialog" aria-controls="booking-ticket">
+        <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+        <span id="ticket-trigger-label">Bron bileti</span>
+    </button>
+    <dialog id="booking-ticket" class="ticket-dialog" aria-labelledby="ticket-title">
+        <div class="ticket-slot" aria-hidden="true"></div>
+        <div class="ticket-window">
+            <div class="ticket-paper" id="ticket-paper">
+                <div class="ticket-header">
+                    <h2 id="ticket-title">Bron bileti</h2>
+                    <button id="ticket-close" class="ticket-close" type="button" aria-label="Bağla" autofocus>×</button>
+                </div>
+                <dl class="ticket-summary">
+                    <div>
+                        <dt id="ticket-schedule-label">Tarix və saat</dt>
+                        <dd id="ticket-schedule">Tarix və saat seçin</dd>
+                    </div>
+                    <div>
+                        <dt id="ticket-drivers-label">Sürücülər</dt>
+                        <dd id="ticket-drivers">Böyük 1 · Uşaq 0</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </dialog>
 
     <script>
         const translations = {
@@ -420,10 +712,12 @@
             decrease.addEventListener('click', () => {
                 input.stepDown();
                 updateStepper();
+                updateTicket();
             });
             increase.addEventListener('click', () => {
                 input.stepUp();
                 updateStepper();
+                updateTicket();
             });
             input.addEventListener('input', updateStepper);
             window.addEventListener('pageshow', updateStepper);
@@ -440,6 +734,117 @@
         updateMinimumDate();
         dateInput.addEventListener('focus', updateMinimumDate);
         window.addEventListener('pageshow', updateMinimumDate);
+
+        const bookingCopy = {
+            az: {schedule: 'Tarix, saat və sürücülər', contact: 'Əlaqə məlumatları', next: 'Davam et', back: 'Geri', ticket: 'Bron bileti', close: 'Bağla', when: 'Tarix və saat', empty: 'Tarix və saat seçin', drivers: 'Sürücülər'},
+            en: {schedule: 'Date, time and drivers', contact: 'Contact details', next: 'Continue', back: 'Back', ticket: 'Booking ticket', close: 'Close', when: 'Date and time', empty: 'Choose a date and time', drivers: 'Drivers'},
+            tr: {schedule: 'Tarih, saat ve sürücüler', contact: 'İletişim bilgileri', next: 'Devam et', back: 'Geri', ticket: 'Rezervasyon bileti', close: 'Kapat', when: 'Tarih ve saat', empty: 'Tarih ve saat seçin', drivers: 'Sürücüler'},
+            ru: {schedule: 'Дата, время и водители', contact: 'Контактные данные', next: 'Далее', back: 'Назад', ticket: 'Билет бронирования', close: 'Закрыть', when: 'Дата и время', empty: 'Выберите дату и время', drivers: 'Водители'},
+            ar: {schedule: 'التاريخ والوقت والسائقون', contact: 'بيانات الاتصال', next: 'متابعة', back: 'رجوع', ticket: 'تذكرة الحجز', close: 'إغلاق', when: 'التاريخ والوقت', empty: 'اختر التاريخ والوقت', drivers: 'السائقون'}
+        };
+        const bookingForm = document.getElementById('booking-form');
+        const bookingStepTitle = document.getElementById('booking-step-title');
+        const nextBookingStep = document.getElementById('booking-next');
+        const previousBookingStep = document.getElementById('booking-back');
+        const mobileBooking = window.matchMedia('(max-width: 639px)');
+        const timeInput = document.getElementById('time');
+        const adultInput = document.getElementById('adults');
+        const childInput = document.getElementById('children');
+        const scheduleInputs = [dateInput, timeInput, adultInput, childInput];
+        const ticketTrigger = document.getElementById('ticket-trigger');
+        const ticket = document.getElementById('booking-ticket');
+        const ticketPaper = document.getElementById('ticket-paper');
+        const ticketClose = document.getElementById('ticket-close');
+        const ticketSchedule = document.getElementById('ticket-schedule');
+        const ticketDrivers = document.getElementById('ticket-drivers');
+
+        function setBookingStep(step, focus = false) {
+            bookingForm.dataset.mobileStep = step;
+            bookingStepTitle.textContent = bookingCopy[document.documentElement.lang][step];
+            if (focus) bookingStepTitle.focus();
+        }
+
+        function syncBookingLayout() {
+            bookingForm.noValidate = mobileBooking.matches;
+            if (mobileBooking.matches) {
+                const activePart = document.activeElement?.closest('[data-booking-part]')?.dataset.bookingPart;
+                setBookingStep(activePart || bookingForm.dataset.mobileStep || 'schedule');
+            }
+        }
+
+        function advanceBooking() {
+            updateMinimumDate();
+            const invalid = scheduleInputs.find(input => !input.validity.valid);
+            if (invalid) {
+                invalid.reportValidity();
+                return;
+            }
+            setBookingStep('contact', true);
+        }
+
+        function updateTicket() {
+            const lang = document.documentElement.lang;
+            const copy = bookingCopy[lang];
+            const date = dateInput.value && dateInput.validity.valid
+                ? new Intl.DateTimeFormat(lang, {day: 'numeric', month: 'long', timeZone: 'UTC'})
+                    .format(new Date(`${dateInput.value}T12:00:00Z`))
+                : '';
+            ticketSchedule.textContent = [date, timeInput.value].filter(Boolean).join(' · ') || copy.empty;
+            const t = translations[lang];
+            const adults = adultInput.validity.valid ? adultInput.value : '—';
+            const children = childInput.validity.valid ? childInput.value : '—';
+            ticketDrivers.textContent = `${t.adult} ${adults} · ${t.child} ${children}`;
+        }
+
+        function updateBookingLanguage(lang) {
+            const copy = bookingCopy[lang];
+            if (bookingForm.dataset.mobileStep) setBookingStep(bookingForm.dataset.mobileStep);
+            nextBookingStep.textContent = copy.next;
+            previousBookingStep.textContent = copy.back;
+            document.getElementById('ticket-trigger-label').textContent = copy.ticket;
+            document.getElementById('ticket-title').textContent = copy.ticket;
+            document.getElementById('ticket-schedule-label').textContent = copy.when;
+            document.getElementById('ticket-drivers-label').textContent = copy.drivers;
+            ticketClose.setAttribute('aria-label', copy.close);
+            ticket.dir = translations[lang].rtl ? 'rtl' : 'ltr';
+            updateTicket();
+        }
+
+        nextBookingStep.addEventListener('click', advanceBooking);
+        previousBookingStep.addEventListener('click', () => setBookingStep('schedule', true));
+        mobileBooking.addEventListener('change', syncBookingLayout);
+        syncBookingLayout();
+        scheduleInputs.forEach(input => input.addEventListener('input', updateTicket));
+        window.addEventListener('pageshow', updateTicket);
+        ticketTrigger.addEventListener('click', () => {
+            updateMinimumDate();
+            updateTicket();
+            ticket.showModal();
+        });
+        let ticketClosing = false;
+        async function dismissTicket() {
+            if (!ticket.open || ticketClosing) return;
+            ticketClosing = true;
+            try {
+                if (!reducedMotion.matches && typeof ticketPaper.animate === 'function') {
+                    const currentPosition = getComputedStyle(ticketPaper).transform;
+                    const retract = ticketPaper.animate(
+                        [{transform: currentPosition}, {transform: 'translateY(-102%)'}],
+                        {duration: 280, easing: 'cubic-bezier(.46, 0, .8, 1)'}
+                    );
+                    await retract.finished.catch(() => {});
+                }
+            } finally {
+                ticket.close();
+                ticketClosing = false;
+            }
+        }
+        ticketClose.addEventListener('click', dismissTicket);
+        ticket.addEventListener('cancel', event => {
+            event.preventDefault();
+            dismissTicket();
+        });
+        updateTicket();
         const videoLabels = {
             az: ['Videonu oynat', 'Videonu dayandır'],
             en: ['Play video', 'Pause video'],
@@ -468,6 +873,7 @@
 
         function changeLanguage(lang) {
             document.documentElement.lang = lang;
+            updateBookingLanguage(lang);
             document.getElementById('booking-help').textContent = bookingHelp[lang];
             stepButtons.forEach((button, index) => button.setAttribute('aria-label', stepperLabels[lang][index]));
             updateVideoToggle();
@@ -541,6 +947,19 @@
         function handleSubmit(e) {
             e.preventDefault();
             updateMinimumDate();
+            if (mobileBooking.matches) {
+                if (bookingForm.dataset.mobileStep === 'schedule') {
+                    advanceBooking();
+                    return;
+                }
+                const invalid = Array.from(bookingForm.elements).find(input => input.willValidate && !input.validity.valid);
+                if (invalid) {
+                    const part = invalid.closest('[data-booking-part]').dataset.bookingPart;
+                    setBookingStep(part);
+                    invalid.reportValidity();
+                    return;
+                }
+            }
             if (!dateInput.reportValidity()) return;
             const nm = document.getElementById('full-name').value;
             const ph = document.getElementById('phone').value;

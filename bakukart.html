@@ -197,6 +197,12 @@
             animation: launch 2.2s cubic-bezier(.65, .05, .35, 1) both;
         }
         .start-splash[hidden] { display: none; }
+        .start-logo-mask {
+            width: 100%;
+            overflow: hidden;
+            will-change: transform;
+            animation: logo-mask-pass var(--kart-pass) both;
+        }
         .start-splash-inner {
             display: grid;
             width: 100%;
@@ -204,7 +210,8 @@
             gap: .85rem;
             padding: 1rem;
             text-align: center;
-            animation: kart-reveal var(--kart-pass) both;
+            will-change: transform;
+            animation: logo-content-pass var(--kart-pass) both;
         }
         .start-logo {
             display: block;
@@ -221,25 +228,27 @@
             position: absolute;
             z-index: 1;
             top: 50%;
+            left: 0;
             width: clamp(10rem, 60vw, 21rem);
             height: auto;
-            transform: translate(-9%, -45%);
-            filter: drop-shadow(0 7px 10px #000a);
+            will-change: transform;
             animation: kart-drive var(--kart-pass) both;
         }
         @keyframes kart-drive {
-            from { left: -65%; }
-            to { left: 100%; }
+            from { transform: translate3d(calc(-65vw - 9%), -45%, 0); }
+            to { transform: translate3d(calc(100vw - 9%), -45%, 0); }
         }
-        @keyframes kart-reveal {
-            /* Start revealing as the rear of the kart enters the screen. */
-            0%, 39.39% { clip-path: inset(0 100% 0 0); }
-            100% { clip-path: inset(0); }
+        @keyframes logo-mask-pass {
+            0%, 39.39% { transform: translate3d(-100%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        @keyframes logo-content-pass {
+            0%, 39.39% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
         }
         @keyframes launch {
-            0%, 73% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-            90% { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 65%); opacity: 1; }
-            100% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); opacity: 0; visibility: hidden; }
+            0%, 77% { transform: translate3d(0, 0, 0); opacity: 1; }
+            100% { transform: translate3d(0, -12vh, 0); opacity: 0; visibility: hidden; }
         }
         @media (prefers-reduced-motion: reduce) { .start-splash { display: none; } }
     </style>
@@ -247,9 +256,11 @@
 <body class="bg-black text-white min-h-screen">
 
     <div class="start-splash" id="start-splash" aria-hidden="true" hidden>
-        <div class="start-splash-inner">
-            <img class="start-logo" src="baku-karting-mark.png" alt="" width="656" height="344">
-            <span class="start-wordmark">BAKU KARTING</span>
+        <div class="start-logo-mask">
+            <div class="start-splash-inner">
+                <img class="start-logo" src="baku-karting-mark.png" alt="" width="656" height="344">
+                <span class="start-wordmark">BAKU KARTING</span>
+            </div>
         </div>
         <img class="start-kart" src="karting-car.svg" alt="" width="1200" height="650">
     </div>
@@ -454,10 +465,6 @@
         });
         heroVideo.addEventListener('play', updateVideoToggle);
         heroVideo.addEventListener('pause', updateVideoToggle);
-        reducedMotion.addEventListener('change', event => {
-            if (event.matches) heroVideo.pause();
-        });
-        if (!reducedMotion.matches) heroVideo.play().catch(updateVideoToggle);
 
         function changeLanguage(lang) {
             document.documentElement.lang = lang;
@@ -509,19 +516,20 @@
         } catch {}
 
         const splash = document.getElementById('start-splash');
-        let showSplash = !reducedMotion.matches;
-        if (showSplash) {
-            try {
-                showSplash = sessionStorage.getItem('bakukart-branded-kart-intro-seen') !== '1';
-                sessionStorage.setItem('bakukart-branded-kart-intro-seen', '1');
-            } catch {}
+        function dismissSplash() {
+            if (splash.hidden) return;
+            splash.hidden = true;
+            document.removeEventListener('pointerdown', dismissSplash);
+            document.removeEventListener('keydown', dismissSplash);
+            if (!reducedMotion.matches) heroVideo.play().catch(updateVideoToggle);
         }
-        if (showSplash) {
-            const dismissSplash = () => {
-                splash.hidden = true;
-                document.removeEventListener('pointerdown', dismissSplash);
-                document.removeEventListener('keydown', dismissSplash);
-            };
+        reducedMotion.addEventListener('change', event => {
+            if (event.matches) {
+                dismissSplash();
+                heroVideo.pause();
+            }
+        });
+        if (!reducedMotion.matches) {
             splash.addEventListener('animationend', event => {
                 if (event.target === splash) dismissSplash();
             });

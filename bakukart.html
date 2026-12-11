@@ -4,11 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Baku Karting Event Center</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="baku-karting-favicon.png">
+    <meta name="description" content="Baku Karting Event Center üçün bron sorğunuzu WhatsApp vasitəsilə göndərin.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="az_AZ">
+    <meta property="og:title" content="Baku Karting Event Center | Onlayn rezervasiya">
+    <meta property="og:description" content="Tarix, saat və sürücü sayını seçin. Bron sorğunuzu WhatsApp-da göndərin.">
+    <meta property="og:url" content="https://oskarkamal.github.io/zeosk-pass/bakukart.html">
+    <meta property="og:image" content="https://oskarkamal.github.io/zeosk-pass/baku-karting-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Baku Karting loqosu və kartinq trekində sürücü.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Baku Karting Event Center | Onlayn rezervasiya">
+    <meta name="twitter:description" content="Tarix, saat və sürücü sayını seçin. Bron sorğunuzu WhatsApp-da göndərin.">
+    <meta name="twitter:image" content="https://oskarkamal.github.io/zeosk-pass/baku-karting-og.jpg">
+    <meta name="twitter:image:alt" content="Baku Karting loqosu və kartinq trekində sürücü.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+        :root {
+            --racing-red: #fc4d38;
+            --heading-red: #f33528;
+            --red-glint: #ff7950;
+            --red-stroke: #aa2221;
+            --field-value: #d0d1d7;
+        }
         * { font-family: 'Inter', system-ui, sans-serif; }
+        body { color: var(--racing-red); }
         .title-font { font-family: 'Bebas Neue', sans-serif; }
         .header-wordmark {
             font-size: clamp(1.35rem, 4.8vw, 1.75rem);
@@ -24,22 +49,31 @@
             align-items: center;
             gap: .65rem;
             padding: .7rem .9rem;
-            border: 1px solid #e14c58;
+            border: 1px solid var(--red-stroke);
             border-radius: .8rem;
-            background: #ae0d1a;
-            color: #fff;
+            background: #44090e;
+            color: var(--racing-red);
             font-size: 1rem;
             font-weight: 600;
             text-align: center;
         }
-        .booking-button:hover { background: #c01020; }
+        .booking-button:hover { background: #510a10; }
         .booking-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
         .booking-button i { font-size: 1.2rem; }
+        #booking-submit {
+            width: min(100%, 22rem);
+            margin-inline: auto;
+            border-color: #3d3b43;
+            background: #1b1a20;
+            color: var(--field-value);
+        }
+        #booking-submit:hover { background: #25242b; }
+        #booking-submit i { color: #e76b60; }
         .booking-help {
             margin-top: .75rem;
             margin-inline: auto;
             max-width: 38ch;
-            color: #ffc2cc;
+            color: var(--racing-red);
             font-size: .875rem;
             font-weight: 500;
             line-height: 1.5;
@@ -56,7 +90,7 @@
         .booking-progress-title {
             margin-bottom: .55rem;
             scroll-margin-top: 5rem;
-            color: #f3dde0;
+            color: var(--racing-red);
             font-size: .875rem;
             font-weight: 600;
         }
@@ -71,15 +105,16 @@
             width: 50%;
             height: 100%;
             border-radius: inherit;
-            background: #ff5468;
+            background: var(--heading-red);
             content: '';
         }
         #booking-form[data-mobile-step="contact"] .booking-progress-track::before { width: 100%; }
         #booking-back {
             min-height: 44px;
+            margin-bottom: .5rem;
             padding-inline: .65rem;
             border-radius: .5rem;
-            color: #ffc7ce;
+            color: var(--racing-red);
             font-size: .875rem;
             font-weight: 600;
         }
@@ -93,18 +128,17 @@
             gap: .6rem;
             min-height: 46px;
             padding: .7rem 1rem;
-            border: 1px solid #ff82916b;
+            border: 1px solid var(--red-stroke);
             border-radius: 999px;
             background: #241216;
             box-shadow: 0 6px 24px #0008;
-            color: #ffe9eb;
+            color: var(--racing-red);
             font-size: .875rem;
             font-weight: 700;
         }
-        .ticket-trigger:hover { background: #3a171f; }
-        .ticket-trigger i { color: #ff7084; }
+        .ticket-trigger:hover { background: #3a0a11; }
         .ticket-trigger:focus-visible, #booking-back:focus-visible, .ticket-close:focus-visible {
-            outline: 2px solid #ffc3ca;
+            outline: 2px solid var(--racing-red);
             outline-offset: 3px;
         }
         .ticket-dialog {
@@ -113,14 +147,14 @@
             padding: 0;
             border: 0;
             background: transparent;
-            color: #f9eef0;
+            color: var(--racing-red);
         }
         .ticket-dialog::backdrop { background: #000b; }
         .ticket-slot {
             position: relative;
             z-index: 1;
             height: 1rem;
-            border: 1px solid #ff82916b;
+            border: 1px solid var(--red-stroke);
             border-radius: .5rem;
             background: linear-gradient(#39262d, #24191f);
         }
@@ -129,8 +163,8 @@
             inset: 50% .65rem auto;
             height: 2px;
             border-radius: 999px;
-            background: #f95369;
-            box-shadow: 0 0 8px #ff4769a8;
+            background: var(--racing-red);
+            box-shadow: 0 0 8px #fc4d3880;
             opacity: .55;
             content: '';
         }
@@ -142,7 +176,7 @@
         }
         .ticket-paper {
             overflow: hidden;
-            border: 1px solid #ff82916b;
+            border: 1px solid var(--red-stroke);
             border-top: 0;
             border-radius: inherit;
             background: #1a151a;
@@ -166,21 +200,21 @@
             justify-content: space-between;
             gap: .75rem;
             padding: .7rem 1rem .7rem 1.2rem;
-            border-bottom: 1px dashed #ff82916b;
-            background: #351820;
+            border-bottom: 1px dashed var(--red-stroke);
+            background: #341214;
         }
-        .ticket-header h2 { color: #ffe3e7; font-weight: 700; }
+        .ticket-header h2 { font-weight: 700; }
         .ticket-close {
             min-width: 44px;
             min-height: 44px;
             border-radius: .6rem;
-            color: #fff;
+            color: var(--racing-red);
             font-size: 1.5rem;
         }
         .ticket-close:hover { background: #ffffff1c; }
         .ticket-summary { display: grid; gap: 1rem; margin: 0; padding: 1.2rem; }
-        .ticket-summary dt { margin-bottom: .2rem; color: #e9aeb7; font-size: .8rem; }
-        .ticket-summary dd { margin: 0; color: #fff2f4; font-size: 1rem; font-weight: 600; }
+        .ticket-summary dt { margin-bottom: .2rem; font-size: .8rem; }
+        .ticket-summary dd { margin: 0; font-size: 1rem; font-weight: 600; }
         @media (max-width: 639px) {
             .ticket-dialog { margin-bottom: max(1rem, env(safe-area-inset-bottom)); }
         }
@@ -188,7 +222,7 @@
         .reservation-field > label {
             display: block;
             margin-bottom: .55rem;
-            color: #ffc2cc;
+            color: var(--racing-red);
             font-size: .875rem;
             font-weight: 600;
         }
@@ -203,8 +237,8 @@
         }
         .field-surface:hover { border-color: #ffffff61; }
         .field-surface:focus-within {
-            border-color: #ec5663;
-            box-shadow: inset 0 1px 0 #ffffff18, 0 0 0 2px #ec566330;
+            border-color: var(--racing-red);
+            box-shadow: inset 0 1px 0 #ffffff18, 0 0 0 2px #fc4d3830;
         }
         .field-control {
             display: block;
@@ -214,14 +248,14 @@
             padding: .85rem 1rem;
             border-radius: inherit;
             background: transparent;
-            color: #fff2f4;
+            color: var(--field-value);
             font-size: 1rem;
             outline: none;
         }
-        .field-control::placeholder { color: #c2aab0; opacity: 1; }
+        .field-control::placeholder { color: var(--racing-red); opacity: 1; }
         .field-control:is([type="date"], [type="time"], [type="tel"]) { font-variant-numeric: tabular-nums; }
         .field-control::-webkit-calendar-picker-indicator {
-            filter: brightness(0) saturate(100%) invert(73%) sepia(32%) saturate(826%) hue-rotate(301deg) brightness(106%) contrast(104%);
+            filter: brightness(0) saturate(100%) invert(37%) sepia(94%) saturate(1914%) hue-rotate(337deg) brightness(105%) contrast(102%);
             cursor: pointer;
         }
         .phone-field { display: flex; align-items: center; }
@@ -229,7 +263,7 @@
         .phone-prefix {
             padding-inline: .9rem;
             border-inline-end: 1px solid #ffffff29;
-            color: #ffc2cc;
+            color: var(--racing-red);
             font-size: .875rem;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
@@ -242,24 +276,23 @@
         }
         @supports (mask-composite: exclude) {
             @media (prefers-reduced-motion: no-preference) {
-                .field-surface:focus-within::after {
+                .field-surface[data-orbit-active]::after {
                     position: absolute;
                     inset: -1px;
                     padding: 1.5px;
                     border-radius: inherit;
-                    background: conic-gradient(from var(--field-orbit), transparent 65%, #b90b26 83%, #ff5468 95%, #ffd7dc);
+                    background: conic-gradient(from var(--field-orbit), transparent 60%, #b90b14 78%, var(--racing-red) 88%, var(--red-glint) 93%, transparent 100%);
                     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
                     mask-composite: exclude;
                     pointer-events: none;
                     content: '';
-                    animation: field-orbit-lap .95s linear both;
+                    animation: field-orbit-lap 2s linear infinite;
                 }
             }
         }
         @keyframes field-orbit-lap {
-            0% { --field-orbit: 35deg; opacity: 0; }
-            16%, 76% { opacity: 1; }
-            100% { --field-orbit: 395deg; opacity: 0; }
+            from { --field-orbit: 35deg; }
+            to { --field-orbit: 395deg; }
         }
         .driver-stepper {
             display: grid;
@@ -268,18 +301,18 @@
         }
         .driver-stepper button {
             border-radius: .75rem;
-            color: #ffc2cc;
+            color: var(--racing-red);
             font-size: 1.3rem;
             font-weight: 600;
         }
         .driver-stepper button:disabled { opacity: .38; }
-        .driver-stepper button:not(:disabled):hover { background-color: #a52b4444; }
-        .driver-stepper button:focus-visible { outline: 2px solid #ff9aa5; outline-offset: -4px; }
+        .driver-stepper button:not(:disabled):hover { background-color: #89201844; }
+        .driver-stepper button:focus-visible { outline: 2px solid var(--racing-red); outline-offset: -4px; }
         .driver-stepper input {
             width: 100%;
             min-width: 0;
             background: transparent;
-            color: #fff2f4;
+            color: var(--field-value);
             text-align: center;
             appearance: textfield;
             outline: none;
@@ -288,7 +321,7 @@
         .driver-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
         .driver-note {
             margin-top: .5rem;
-            color: #e8a9b4;
+            color: var(--racing-red);
             font-size: .75rem;
             line-height: 1.4;
         }
@@ -321,28 +354,38 @@
             align-items: center;
             justify-content: center;
             gap: .65rem;
-            color: #ffabb5;
+            color: var(--racing-red);
             font-size: clamp(.9rem, 2.9vw, 1.125rem);
-            text-shadow: 0 2px 9px #000;
+            filter: drop-shadow(0 2px 4px #000d);
         }
         .hero-heading::before, .hero-heading::after {
             flex: 0 0 clamp(.8rem, 4vw, 1.6rem);
             height: 2px;
             transform: skewX(-25deg);
-            background: #fa4d64;
+            background: var(--heading-red);
             content: '';
         }
         .reservation-heading {
-            color: #ffb0ba;
+            --racing-red: var(--heading-red);
+            color: var(--heading-red);
             font-size: clamp(1.9rem, 5.2vw, 3rem);
             letter-spacing: -.04em;
         }
         @supports (background-clip: text) {
-            .reservation-heading {
-                background: linear-gradient(115deg, #ffdfdd 13%, #ffadb6 53%, #ff8191 92%);
-                background-clip: text;
-                color: transparent;
+            @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+                .intro-complete .red-wave, .ticket-dialog[open] .red-wave {
+                    background-image: linear-gradient(110deg, var(--racing-red) 42%, var(--red-glint) 50%, var(--racing-red) 58%);
+                    background-size: 260% 100%;
+                    background-clip: text;
+                    color: transparent;
+                    text-shadow: none;
+                    animation: text-red-wave .86s ease-out both;
+                }
             }
+        }
+        @keyframes text-red-wave {
+            from { background-position: 100% 50%; }
+            to { background-position: 0 50%; }
         }
         @media (forced-colors: active) {
             .reservation-heading { color: CanvasText; }
@@ -360,7 +403,7 @@
             border: 1px solid #ffffff70;
             border-radius: 50%;
             background: #08080bd9;
-            color: #fff;
+            color: var(--racing-red);
         }
         .video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
         @media (min-width: 920px) {
@@ -428,7 +471,7 @@
             text-align: start;
         }
         .language-options button:hover { background: #34343b; }
-        .language-options button[aria-pressed="true"] { background: #a60812; color: #fff; }
+        .language-options button[aria-pressed="true"] { background: #44090e; color: var(--racing-red); }
         .language-picker :focus-visible, .powered-by:focus-visible {
             outline: 2px solid #fff;
             outline-offset: 3px;
@@ -503,7 +546,7 @@
         @media (prefers-reduced-motion: reduce) { .start-splash { display: none; } }
     </style>
 </head>
-<body class="bg-black text-white min-h-screen">
+<body class="bg-black min-h-screen">
 
     <div class="start-splash" id="start-splash" aria-hidden="true" hidden>
         <div class="start-logo-mask">
@@ -515,14 +558,14 @@
         <img class="start-kart" src="karting-car.svg" alt="" width="1200" height="650">
     </div>
 
-    <header class="bg-[#b90917] sticky top-0 z-50 border-b border-white/15">
+    <header class="bg-[#44090e] sticky top-0 z-50 border-b border-[#aa2221]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2 sm:gap-4">
                     <img src="https://i.ibb.co/xtsC1fFk/logo-baku.png" alt="" class="h-8 sm:h-9 w-auto object-contain">
                     <div>
-                        <h1 class="header-wordmark title-font">BAKU KARTING</h1>
-                        <p class="text-white/90 text-[10px] leading-3 font-medium tracking-wider">Event Center</p>
+                        <h1 class="header-wordmark title-font red-wave">BAKU KARTING</h1>
+                        <p class="red-wave text-[10px] leading-3 font-medium tracking-wider">Event Center</p>
                     </div>
                 </div>
 
@@ -555,26 +598,26 @@
         </button>
         <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-24">
             <div class="reservation-content max-w-2xl mx-auto min-[920px]:ml-0">
-                <p id="hero-alert" class="hero-heading text-center mb-2">Karting trekində sizi gözləyirik!</p>
+                <p class="hero-heading text-center mb-2"><span id="hero-alert" class="red-wave">Karting trekində sizi gözləyirik!</span></p>
                 <div id="form-container">
-                    <h2 id="form-title" class="reservation-heading text-center mb-6 sm:mb-10">Rezervasiya edin</h2>
+                    <h2 id="form-title" class="reservation-heading red-wave text-center mb-6 sm:mb-10">Rezervasiya edin</h2>
 
                     <form id="booking-form" onsubmit="handleSubmit(event)">
                         <div class="booking-progress">
-                            <h3 id="booking-step-title" class="booking-progress-title" tabindex="-1">Tarix, saat və sürücülər</h3>
+                            <h3 id="booking-step-title" class="booking-progress-title red-wave" tabindex="-1">Tarix, saat və sürücülər</h3>
                             <div class="booking-progress-track" aria-hidden="true"></div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-booking-part="contact">
                             <div class="reservation-field">
-                                <label id="lbl-name" for="full-name">Ad Soyad</label>
+                                <label id="lbl-name" for="full-name" class="red-wave">Ad Soyad</label>
                                 <div class="field-surface">
                                     <input type="text" id="full-name" autocomplete="name" class="field-control" required>
                                 </div>
                             </div>
                             <div class="reservation-field">
-                                <label id="lbl-phone" for="phone">Mobil Nömrə</label>
+                                <label id="lbl-phone" for="phone" class="red-wave">Mobil Nömrə</label>
                                 <div class="phone-field field-surface" dir="ltr">
-                                    <span id="phone-country-code" class="phone-prefix">+994</span>
+                                    <span id="phone-country-code" class="phone-prefix red-wave">+994</span>
                                     <input type="tel" id="phone" placeholder="000000" aria-describedby="phone-country-code" class="field-control" required>
                                 </div>
                             </div>
@@ -582,13 +625,13 @@
 
                         <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 sm:gap-6" data-booking-part="schedule">
                             <div class="reservation-field">
-                                <label id="lbl-date" for="date">Tarix</label>
+                                <label id="lbl-date" for="date" class="red-wave">Tarix</label>
                                 <div class="field-surface">
                                     <input type="date" id="date" class="field-control" required>
                                 </div>
                             </div>
                             <div class="reservation-field">
-                                <label id="lbl-time" for="time">Saat</label>
+                                <label id="lbl-time" for="time" class="red-wave">Saat</label>
                                 <div class="field-surface">
                                     <input type="time" id="time" class="field-control" required>
                                 </div>
@@ -597,50 +640,49 @@
 
                         <div class="grid grid-cols-2 gap-6" data-booking-part="schedule">
                             <div class="reservation-field">
-                                <label id="lbl-adult" for="adults">Böyük</label>
+                                <label id="lbl-adult" for="adults" class="red-wave">Böyük</label>
                                 <div class="driver-stepper field-surface" dir="ltr">
                                     <button type="button" aria-label="Böyük sayını azalt" data-step="down" disabled>−</button>
                                     <input type="number" id="adults" min="1" value="1" inputmode="numeric" required aria-describedby="note-adult">
                                     <button type="button" aria-label="Böyük sayını artır" data-step="up">+</button>
                                 </div>
-                                <p id="note-adult" class="driver-note">Max: 200 sm / 120 kq</p>
+                                <p id="note-adult" class="driver-note red-wave">Max: 200 sm / 120 kq</p>
                             </div>
                             <div class="reservation-field">
-                                <label id="lbl-child" for="children">Uşaq</label>
+                                <label id="lbl-child" for="children" class="red-wave">Uşaq</label>
                                 <div class="driver-stepper field-surface" dir="ltr">
                                     <button type="button" aria-label="Uşaq sayını azalt" data-step="down" disabled>−</button>
                                     <input type="number" id="children" min="0" value="0" inputmode="numeric" required aria-describedby="note-child">
                                     <button type="button" aria-label="Uşaq sayını artır" data-step="up">+</button>
                                 </div>
-                                <p id="note-child" class="driver-note">Min: 10 yaş / 140 sm</p>
+                                <p id="note-child" class="driver-note red-wave">Min: 10 yaş / 140 sm</p>
                             </div>
                         </div>
 
                         <div class="reservation-field" data-booking-part="contact">
-                            <label id="lbl-note" for="notes">Əlavə Qeyd</label>
+                            <label id="lbl-note" for="notes" class="red-wave">Əlavə Qeyd</label>
                             <div class="field-surface">
                                 <textarea id="notes" rows="3" class="field-control"></textarea>
                             </div>
                         </div>
 
-                        <div class="booking-step-actions">
-                            <button type="button" id="booking-next" class="booking-button">Davam et</button>
-                            <button type="button" id="booking-back">Geri</button>
-                        </div>
-                        <div id="booking-submit">
-                            <button type="submit" class="booking-button" aria-describedby="booking-help">
+                        <div>
+                            <div class="booking-step-actions">
+                                <button type="button" id="booking-next" class="booking-button"><span id="booking-next-label" class="red-wave">Davam et</span></button>
+                                <button type="button" id="booking-back"><span id="booking-back-label" class="red-wave">Geri</span></button>
+                            </div>
+                            <button type="submit" id="booking-submit" class="booking-button" aria-describedby="booking-help">
                                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                                 <span id="btn-text">WhatsApp ilə bron et</span>
                             </button>
-                            <p id="booking-help" class="booking-help">Hazır mesajı WhatsApp-da göndərin. Komandamız bronu təsdiqləyəcək.</p>
+                            <p id="booking-help" class="booking-help red-wave">Hazır mesajı WhatsApp-da göndərin. Komandamız bronu təsdiqləyəcək.</p>
                         </div>
                     </form>
 
                     <footer class="mt-8 pt-5 border-t border-white/10 text-center" dir="ltr">
                         <a href="https://zeoskse.com/" class="powered-by inline-flex min-h-11 flex-wrap justify-center items-center gap-x-2 gap-y-1 rounded-lg px-2 text-sm">
-                            <span class="text-zinc-400">Powered by</span>
-                            <img src="https://zeoskse.com/images/zeosk-logo-icon.png" alt="" width="24" height="24" loading="lazy">
-                            <span class="font-semibold">ZEOSK Software Ecosystem</span>
+                        <span class="red-wave">Powered by</span>
+                        <span class="red-wave font-semibold">ZEOSK Software Ecosystem</span>
                         </a>
                     </footer>
                 </div>
@@ -650,24 +692,24 @@
 
     <button id="ticket-trigger" class="ticket-trigger" type="button" aria-haspopup="dialog" aria-controls="booking-ticket">
         <i class="fa-solid fa-ticket" aria-hidden="true"></i>
-        <span id="ticket-trigger-label">Bron bileti</span>
+        <span id="ticket-trigger-label" class="red-wave">Bron bileti</span>
     </button>
     <dialog id="booking-ticket" class="ticket-dialog" aria-labelledby="ticket-title">
         <div class="ticket-slot" aria-hidden="true"></div>
         <div class="ticket-window">
             <div class="ticket-paper" id="ticket-paper">
                 <div class="ticket-header">
-                    <h2 id="ticket-title">Bron bileti</h2>
+                    <h2 id="ticket-title" class="red-wave">Bron bileti</h2>
                     <button id="ticket-close" class="ticket-close" type="button" aria-label="Bağla" autofocus>×</button>
                 </div>
                 <dl class="ticket-summary">
                     <div>
-                        <dt id="ticket-schedule-label">Tarix və saat</dt>
-                        <dd id="ticket-schedule">Tarix və saat seçin</dd>
+                        <dt id="ticket-schedule-label" class="red-wave">Tarix və saat</dt>
+                        <dd id="ticket-schedule" class="red-wave">Tarix və saat seçin</dd>
                     </div>
                     <div>
-                        <dt id="ticket-drivers-label">Sürücülər</dt>
-                        <dd id="ticket-drivers">Böyük 1 · Uşaq 0</dd>
+                        <dt id="ticket-drivers-label" class="red-wave">Sürücülər</dt>
+                        <dd id="ticket-drivers" class="red-wave">Böyük 1 · Uşaq 0</dd>
                     </div>
                 </dl>
             </div>
@@ -743,6 +785,14 @@
             ar: {schedule: 'التاريخ والوقت والسائقون', contact: 'بيانات الاتصال', next: 'متابعة', back: 'رجوع', ticket: 'تذكرة الحجز', close: 'إغلاق', when: 'التاريخ والوقت', empty: 'اختر التاريخ والوقت', drivers: 'السائقون'}
         };
         const bookingForm = document.getElementById('booking-form');
+        let activeOrbitField;
+        bookingForm.addEventListener('focusin', event => {
+            const field = event.target.closest('.field-surface');
+            if (!field || field === activeOrbitField) return;
+            activeOrbitField?.removeAttribute('data-orbit-active');
+            field.setAttribute('data-orbit-active', '');
+            activeOrbitField = field;
+        });
         const bookingStepTitle = document.getElementById('booking-step-title');
         const nextBookingStep = document.getElementById('booking-next');
         const previousBookingStep = document.getElementById('booking-back');
@@ -799,8 +849,8 @@
         function updateBookingLanguage(lang) {
             const copy = bookingCopy[lang];
             if (bookingForm.dataset.mobileStep) setBookingStep(bookingForm.dataset.mobileStep);
-            nextBookingStep.textContent = copy.next;
-            previousBookingStep.textContent = copy.back;
+            document.getElementById('booking-next-label').textContent = copy.next;
+            document.getElementById('booking-back-label').textContent = copy.back;
             document.getElementById('ticket-trigger-label').textContent = copy.ticket;
             document.getElementById('ticket-title').textContent = copy.ticket;
             document.getElementById('ticket-schedule-label').textContent = copy.when;
@@ -925,6 +975,7 @@
         function dismissSplash() {
             if (splash.hidden) return;
             splash.hidden = true;
+            document.body.classList.add('intro-complete');
             document.removeEventListener('pointerdown', dismissSplash);
             document.removeEventListener('keydown', dismissSplash);
             if (!reducedMotion.matches) heroVideo.play().catch(updateVideoToggle);

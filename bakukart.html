@@ -10,196 +10,469 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap');
         * { font-family: 'Inter', system-ui, sans-serif; }
         .title-font { font-family: 'Bebas Neue', sans-serif; }
-        .hero-bg {
-            background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)), 
-                        url('https://i.ibb.co/xtsC1fFk/logo-baku.png') center/cover no-repeat;
+        .header-wordmark {
+            font-size: clamp(1.35rem, 4.8vw, 1.75rem);
+            line-height: 1;
+            letter-spacing: .045em;
+            white-space: nowrap;
         }
-        .form-card {
-            background: rgba(255,255,255,0.07);
-            backdrop-filter: blur(20px);
-        }
-        .flag-btn.active { background: #e30613; }
-        .rtl { direction: rtl; text-align: right; }
-        
-        /* ZEOSK Neon mətn dizaynı */
-        .neon-text-container {
+        .booking-button {
             display: flex;
+            width: 100%;
+            min-height: 48px;
             justify-content: center;
             align-items: center;
+            gap: .65rem;
+            padding: .7rem .9rem;
+            border: 1px solid #e14c58;
+            border-radius: .8rem;
+            background: #ae0d1a;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .booking-button:hover { background: #c01020; }
+        .booking-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .booking-button i { font-size: 1.2rem; }
+        .booking-help {
+            margin-top: .75rem;
+            color: #e4e4e7;
+            font-size: .875rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .driver-stepper {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) 44px;
+            min-height: 52px;
+            border: 1px solid #ffffff38;
+            border-radius: .9rem;
+            background-color: #111116c9;
+        }
+        .driver-stepper button {
+            border-radius: .75rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .driver-stepper button:disabled { opacity: .38; }
+        .driver-stepper button:not(:disabled):hover { background-color: #ffffff16; }
+        .driver-stepper :focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+        .reservation-content .driver-stepper input {
             width: 100%;
-            margin: 0 auto;
+            min-width: 0;
+            background: transparent;
+            text-align: center;
+            appearance: textfield;
         }
-        .neon-text {
-            color: #00f2ff; /* İstenilen mavi neon rengi */
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
+        .driver-stepper input::-webkit-inner-spin-button,
+        .driver-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+        .reservation-stage { position: relative; isolation: isolate; }
+        .hero-media {
+            position: absolute;
+            z-index: -1;
+            inset: 0 0 auto;
+            height: clamp(30rem, 145vw, 48rem);
+            overflow: hidden;
+            background: #121214;
+        }
+        .hero-media video { width: 100%; height: 100%; object-fit: cover; }
+        .hero-media::after {
+            position: absolute;
+            inset: 0;
+            content: '';
+            background: linear-gradient(180deg, #0002, #0003 16%, #000c 62%, #000);
+        }
+        .reservation-content { padding-top: clamp(10.5rem, 44vw, 17rem); }
+        .reservation-content label { color: #e4e4e7; }
+        .reservation-content input:not([type="tel"]), .reservation-content textarea, .phone-field {
+            background-color: #111116c9;
+        }
+        .reservation-heading, .hero-heading {
+            font-family: 'Inter', system-ui, sans-serif;
             font-weight: 700;
-            /* Mavi neon parıltı effekti */
-            text-shadow: 0 0 10px rgba(0, 242, 255, 0.9), 
-                         0 0 20px rgba(0, 242, 255, 0.6);
-            transition: all 0.4s ease;
+            font-style: normal;
+            line-height: 1.22;
+            letter-spacing: -.018em;
+            text-shadow: 0 2px 12px #000;
         }
-        .neon-text:hover {
-            transform: scale(1.05);
-            /* Hover zamanı parıltını daha da artırırıq */
-            text-shadow: 0 0 15px rgba(0, 242, 255, 1), 
-                         0 0 25px rgba(0, 242, 255, 0.8);
+        .hero-heading { font-size: clamp(1.1rem, 3.4vw, 1.5rem); }
+        .reservation-heading { font-size: clamp(1.65rem, 5vw, 2.5rem); }
+        .video-toggle {
+            position: absolute;
+            z-index: 1;
+            top: 1rem;
+            right: 1rem;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #ffffff70;
+            border-radius: 50%;
+            background: #08080bd9;
+            color: #fff;
+        }
+        .video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (min-width: 920px) {
+            .hero-media {
+                left: 35%;
+                height: clamp(46rem, 94vh, 64rem);
+            }
+            .hero-media video { object-position: center 55%; }
+            .hero-media::after {
+                background: linear-gradient(90deg, #000, transparent 59%),
+                            linear-gradient(180deg, #0002 65%, #000);
+            }
+            .reservation-content { width: 48%; padding-top: 4rem; }
+        }
+        .language-picker { position: relative; flex: none; }
+        .language-picker summary {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            min-height: 44px;
+            padding: .55rem .8rem;
+            border: 1px solid #414148;
+            border-radius: .75rem;
+            background: #202025;
+            cursor: pointer;
+            list-style: none;
+        }
+        .language-picker summary::-webkit-details-marker { display: none; }
+        .language-globe {
+            position: relative;
+            width: 17px;
+            height: 17px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+        }
+        .language-globe::before, .language-globe::after { content: ''; position: absolute; }
+        .language-globe::before { inset: -1px 3px; border: 1px solid currentColor; border-radius: 50%; }
+        .language-globe::after { inset: 50% 0 auto; border-top: 1px solid currentColor; }
+        .language-arrow {
+            width: 7px;
+            height: 7px;
+            margin: -3px 2px 0;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+        }
+        .language-picker[open] .language-arrow { transform: translateY(3px) rotate(225deg); }
+        .language-options {
+            position: absolute;
+            top: calc(100% + .5rem);
+            right: 0;
+            width: 11rem;
+            padding: .35rem;
+            border: 1px solid #414148;
+            border-radius: .85rem;
+            background: #202025;
+            box-shadow: 0 .75rem 2rem #0009;
+        }
+        .language-options button {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: .55rem .75rem;
+            border-radius: .55rem;
+            text-align: start;
+        }
+        .language-options button:hover { background: #34343b; }
+        .language-options button[aria-pressed="true"] { background: #a60812; color: #fff; }
+        .language-picker :focus-visible, .powered-by:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
         }
 
-        /* Yarış Animasiyası */
-        @keyframes raceIn {
-            0% {
-                transform: translateX(-150%) skewX(-15deg);
-                opacity: 0;
-                filter: blur(10px);
-            }
-            70% {
-                transform: translateX(5%) skewX(0deg);
-                opacity: 1;
-                filter: blur(0px);
-            }
-            100% {
-                transform: translateX(0);
-            }
+        .start-splash {
+            --kart-pass: 1.4s linear .1s;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 46%, #2b1519, #0a0a0a 64%);
+            animation: launch 2.2s cubic-bezier(.65, .05, .35, 1) both;
         }
-
-        .race-animate {
-            display: inline-block;
-            animation: raceIn 1.3s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+        .start-splash[hidden] { display: none; }
+        .start-splash-inner {
+            display: grid;
+            width: 100%;
+            justify-items: center;
+            gap: .85rem;
+            padding: 1rem;
+            text-align: center;
+            animation: kart-reveal var(--kart-pass) both;
         }
-        .delay-200 { animation-delay: 0.2s; }
+        .start-logo {
+            display: block;
+            width: clamp(9rem, 36vw, 14rem);
+            height: auto;
+        }
+        .start-wordmark {
+            font-size: clamp(1.35rem, 5vw, 2.3rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: .055em;
+        }
+        .start-kart {
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            width: clamp(10rem, 60vw, 21rem);
+            height: auto;
+            transform: translate(-9%, -45%);
+            filter: drop-shadow(0 7px 10px #000a);
+            animation: kart-drive var(--kart-pass) both;
+        }
+        @keyframes kart-drive {
+            from { left: -65%; }
+            to { left: 100%; }
+        }
+        @keyframes kart-reveal {
+            /* Start revealing as the rear of the kart enters the screen. */
+            0%, 39.39% { clip-path: inset(0 100% 0 0); }
+            100% { clip-path: inset(0); }
+        }
+        @keyframes launch {
+            0%, 73% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            90% { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 65%); opacity: 1; }
+            100% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); opacity: 0; visibility: hidden; }
+        }
+        @media (prefers-reduced-motion: reduce) { .start-splash { display: none; } }
     </style>
 </head>
 <body class="bg-black text-white min-h-screen">
 
-    <header class="bg-[#0a0a0a] sticky top-0 z-50 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 py-5">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-4">
-                    <img src="https://i.ibb.co/xtsC1fFk/logo-baku.png" alt="Baku Karting" class="h-14 w-auto object-contain">
+    <div class="start-splash" id="start-splash" aria-hidden="true" hidden>
+        <div class="start-splash-inner">
+            <img class="start-logo" src="baku-karting-mark.png" alt="" width="656" height="344">
+            <span class="start-wordmark">BAKU KARTING</span>
+        </div>
+        <img class="start-kart" src="karting-car.svg" alt="" width="1200" height="650">
+    </div>
+
+    <header class="bg-[#b90917] sticky top-0 z-50 border-b border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <img src="https://i.ibb.co/xtsC1fFk/logo-baku.png" alt="" class="h-8 sm:h-9 w-auto object-contain">
                     <div>
-                        <h1 class="text-4xl font-bold tracking-tighter title-font uppercase">Baku Karting</h1>
-                        <p class="text-[#e30613] text-sm -mt-1 font-medium tracking-widest uppercase">Event Center</p>
+                        <h1 class="header-wordmark title-font">BAKU KARTING</h1>
+                        <p class="text-white/90 text-[10px] leading-3 font-medium tracking-wider">Event Center</p>
                     </div>
                 </div>
 
-                <div class="flex bg-zinc-900 rounded-3xl p-1.5">
-                    <button onclick="setDevice('mobile')" id="btn-mobile" class="dev-btn flex items-center gap-2 px-6 py-3 rounded-3xl text-sm font-medium transition-all">📱 <span class="hidden sm:inline">Mobil</span></button>
-                    <button onclick="setDevice('tablet')" id="btn-tablet" class="dev-btn flex items-center gap-2 px-6 py-3 rounded-3xl text-sm font-medium transition-all">📟 <span class="hidden sm:inline">Planşet</span></button>
-                    <button onclick="setDevice('desktop')" id="btn-desktop" class="dev-btn flex items-center gap-2 px-6 py-3 rounded-3xl text-sm font-medium transition-all bg-[#e30613]">🖥️ <span class="hidden sm:inline">PC</span></button>
-                </div>
-
-                <div class="flex bg-zinc-900 rounded-3xl p-1 overflow-x-auto">
-                    <button onclick="changeLanguage('az')" id="lang-az" class="flag-btn active px-4 py-2 rounded-3xl text-xs font-medium whitespace-nowrap">🇦🇿 AZ</button>
-                    <button onclick="changeLanguage('en')" id="lang-en" class="flag-btn px-4 py-2 rounded-3xl text-xs font-medium whitespace-nowrap">🇬🇧 EN</button>
-                    <button onclick="changeLanguage('tr')" id="lang-tr" class="flag-btn px-4 py-2 rounded-3xl text-xs font-medium whitespace-nowrap">🇹🇷 TR</button>
-                    <button onclick="changeLanguage('ru')" id="lang-ru" class="flag-btn px-4 py-2 rounded-3xl text-xs font-medium whitespace-nowrap">🇷🇺 RU</button>
-                    <button onclick="changeLanguage('ar')" id="lang-ar" class="flag-btn px-4 py-2 rounded-3xl text-xs font-medium whitespace-nowrap">🇦🇪 AR</button>
-                </div>
+                <details class="language-picker" id="language-picker">
+                    <summary aria-label="Dil seçimi (AZ)">
+                        <span class="language-globe" aria-hidden="true"></span>
+                        <span id="language-code" class="text-sm font-semibold">AZ</span>
+                        <span class="language-arrow" aria-hidden="true"></span>
+                    </summary>
+                    <div class="language-options">
+                        <button type="button" lang="az" data-language="az" aria-pressed="true">Azərbaycanca</button>
+                        <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+                        <button type="button" lang="tr" data-language="tr" aria-pressed="false">Türkçe</button>
+                        <button type="button" lang="ru" data-language="ru" aria-pressed="false">Русский</button>
+                        <button type="button" lang="ar" dir="rtl" data-language="ar" aria-pressed="false">العربية</button>
+                    </div>
+                </details>
             </div>
         </div>
     </header>
 
-    <div id="content-wrapper" class="max-w-7xl mx-auto px-6 py-12 transition-all duration-500">
-        <div class="hero-bg rounded-3xl h-[400px] flex items-center justify-center relative mb-12 overflow-hidden">
-            <div class="text-center px-6 z-10 flex flex-col items-center">
-                <div class="race-animate inline-flex items-center gap-3 bg-black/70 px-8 py-3 rounded-3xl mb-6 border border-white/10">
-                    <div class="w-3 h-3 bg-[#e30613] rounded-full animate-pulse"></div>
-                    <span id="hero-alert" class="uppercase tracking-widest text-sm font-medium">KARTİNG TREKİNDƏ SİZİ GÖZLƏYİRİK!</span>
-                </div>
-                <p class="text-4xl md:text-6xl font-bold title-font race-animate delay-200 uppercase">BAKU KARTING EVENT CENTER</p>
-            </div>
+    <main class="reservation-stage">
+        <div class="hero-media" aria-hidden="true">
+            <video id="hero-video" muted loop playsinline preload="none" poster="karting-hero.webp">
+                <source src="karting-hero.mp4" type="video/mp4">
+            </video>
         </div>
+        <button id="video-toggle" class="video-toggle" type="button" aria-controls="hero-video" aria-label="Videonu oynat">
+            <i class="fa-solid fa-play" aria-hidden="true"></i>
+        </button>
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-8">
+            <div class="reservation-content max-w-2xl mx-auto min-[920px]:ml-0">
+                <p id="hero-alert" class="hero-heading text-center mb-2">Karting trekində sizi gözləyirik!</p>
+                <div id="form-container">
+                    <h2 id="form-title" class="reservation-heading text-center mb-6 sm:mb-10">Rezervasiya edin</h2>
 
-        <div id="form-container" class="max-w-2xl mx-auto relative z-20">
-            <div class="form-card rounded-3xl p-8 md:p-12 border border-white/10 shadow-2xl">
-                <h3 id="form-title" class="text-4xl font-bold text-center mb-10 title-font tracking-wide">Rezervasiya edin</h3>
-                
-                <form onsubmit="handleSubmit(event)" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label id="lbl-name" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Ad Soyad</label>
-                            <input type="text" id="full-name" required placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
-                        </div>
-                        <div>
-                            <label id="lbl-phone" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Mobil Nömrə</label>
-                            <div class="flex rounded-2xl overflow-hidden border border-white/10 focus-within:border-[#e30613]">
-                                <span class="bg-white/5 px-6 flex items-center text-lg text-white/60 font-medium">+994</span>
-                                <input type="tel" id="phone" required placeholder="55 277 33 01" class="flex-1 bg-white/5 px-4 py-4 text-lg focus:outline-none">
+                    <form onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label id="lbl-name" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Ad Soyad</label>
+                                <input type="text" id="full-name" required placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                            </div>
+                            <div>
+                                <label id="lbl-phone" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Mobil Nömrə</label>
+                                <div class="phone-field flex rounded-2xl overflow-hidden border border-white/10 focus-within:border-[#e30613]" dir="ltr">
+                                    <span class="bg-white/5 px-4 sm:px-6 flex items-center text-lg text-white/60 font-medium">+994</span>
+                                    <input type="tel" id="phone" required placeholder="000000" class="min-w-0 flex-1 bg-white/5 px-4 py-4 text-lg focus:outline-none">
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="grid grid-cols-2 gap-6">
-                        <div>
-                            <label id="lbl-date" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Tarix</label>
-                            <input type="date" id="date" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                        <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label id="lbl-date" for="date" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Tarix</label>
+                                <input type="date" id="date" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                            </div>
+                            <div>
+                                <label id="lbl-time" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Saat</label>
+                                <input type="time" id="time" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+                            </div>
                         </div>
-                        <div>
-                            <label id="lbl-time" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Saat</label>
-                            <input type="time" id="time" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label id="lbl-adult" for="adults" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Böyük</label>
+                                <div class="driver-stepper" dir="ltr">
+                                    <button type="button" aria-label="Böyük sayını azalt" data-step="down" disabled>−</button>
+                                    <input type="number" id="adults" min="1" value="1" inputmode="numeric" required aria-describedby="note-adult">
+                                    <button type="button" aria-label="Böyük sayını artır" data-step="up">+</button>
+                                </div>
+                                <p id="note-adult" class="text-[10px] text-white/40 mt-2 leading-tight italic">Max: 200 sm / 120 kq</p>
+                            </div>
+                            <div>
+                                <label id="lbl-child" for="children" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Uşaq</label>
+                                <div class="driver-stepper" dir="ltr">
+                                    <button type="button" aria-label="Uşaq sayını azalt" data-step="down" disabled>−</button>
+                                    <input type="number" id="children" min="0" value="0" inputmode="numeric" required aria-describedby="note-child">
+                                    <button type="button" aria-label="Uşaq sayını artır" data-step="up">+</button>
+                                </div>
+                                <p id="note-child" class="text-[10px] text-white/40 mt-2 leading-tight italic">Min: 10 yaş / 140 sm</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label id="lbl-adult" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Böyük</label>
-                            <input type="number" id="adults" min="1" value="1" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
-                            <p id="note-adult" class="text-[10px] text-white/40 mt-2 leading-tight italic">Max: 200 sm / 120 kq</p>
+                            <label id="lbl-note" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Əlavə Qeyd</label>
+                            <textarea id="notes" rows="3" placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613] resize-none"></textarea>
                         </div>
+
                         <div>
-                            <label id="lbl-child" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Uşaq</label>
-                            <input type="number" id="children" min="0" value="0" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613]">
-                            <p id="note-child" class="text-[10px] text-white/40 mt-2 leading-tight italic">Min: 10 yaş / 140 sm</p>
+                            <button type="submit" class="booking-button" aria-describedby="booking-help">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span id="btn-text">WhatsApp ilə bron et</span>
+                            </button>
+                            <p id="booking-help" class="booking-help">Hazır mesajı WhatsApp-da göndərin. Komandamız bronu təsdiqləyəcək.</p>
                         </div>
-                    </div>
+                    </form>
 
-                    <div>
-                        <label id="lbl-note" class="block text-xs font-bold mb-2 text-white/50 uppercase tracking-widest">Əlavə Qeyd</label>
-                        <textarea id="notes" rows="3" placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg focus:outline-none focus:border-[#e30613] resize-none"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full bg-[#1ed760] hover:bg-[#1abc54] text-black py-6 rounded-2xl text-xl font-bold flex items-center justify-center gap-4 transition-all active:scale-95 shadow-lg">
-                        <span id="btn-text">WHATSAPP İLƏ BRON ET</span>
-                        <i class="fa-brands fa-whatsapp text-3xl"></i>
-                    </button>
-                </form>
-
-                <div class="mt-16 text-center pt-10 border-t border-white/5">
-                    <p class="text-white/20 text-[10px] tracking-[4px] uppercase font-bold mb-6">Developed & Powered by</p>
-                    <a href="https://www.instagram.com/_zeosk_?igsh=MTQ3NWExdTBic3lpaQ==" target="_blank" class="neon-text-container">
-                        <span class="neon-text">ZEOSK software ecosystem</span>
-                    </a>
+                    <footer class="mt-8 pt-5 border-t border-white/10 text-center" dir="ltr">
+                        <a href="https://zeoskse.com/" class="powered-by inline-flex min-h-11 flex-wrap justify-center items-center gap-x-2 gap-y-1 rounded-lg px-2 text-sm">
+                            <span class="text-zinc-400">Powered by</span>
+                            <img src="https://zeoskse.com/images/zeosk-logo-icon.png" alt="" width="24" height="24" loading="lazy">
+                            <span class="font-semibold">ZEOSK Software Ecosystem</span>
+                        </a>
+                    </footer>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <script>
         const translations = {
-            az: { alert: "KARTİNG TREKİNDƏ SİZİ GÖZLƏYİRİK!", title: "Rezervasiya edin", name: "Ad Soyad", phone: "Mobil Nömrə", date: "Tarix", time: "Saat", adult: "Böyük", child: "Uşaq", note: "Əlavə Qeyd", btn: "WHATSAPP İLƏ BRON ET", na: "Max: 200 sm / 120 kq", nc: "Min: 10 yaş / 140 sm", rtl: false },
-            en: { alert: "WAITING FOR YOU ON THE TRACK!", title: "Make a Reservation", name: "Full Name", phone: "Mobile Number", date: "Date", time: "Time", adult: "Adult", child: "Child", note: "Extra Note", btn: "BOOK VIA WHATSAPP", na: "Max: 200 cm / 120 kg", nc: "Min: 10 yrs / 140 cm", rtl: false },
-            tr: { alert: "PİSTTE SİZİ BEKLİYORUZ!", title: "Rezervasyon Yapın", name: "Ad Soyad", phone: "Cep Telefonu", date: "Tarih", time: "Saat", adult: "Yetişkin", child: "Çocuk", note: "Not", btn: "WHATSAPP İLE REZERVE ET", na: "Max: 200 cm / 120 kg", nc: "Min: 10 yaş / 140 cm", rtl: false },
-            ru: { alert: "ЖДЕМ ВАС NA ТРЕКЕ!", title: "Забронировать", name: "Имя Фамилия", phone: "Мобильный", date: "Дата", time: "Время", adult: "Взрослый", child: "Ребенок", note: "Заметка", btn: "ЗАБРОНИРОВАТЬ", na: "Макс: 200 см / 120 кг", nc: "Мин: 10 лет / 140 см", rtl: false },
+            az: { alert: "Karting trekində sizi gözləyirik!", title: "Rezervasiya edin", name: "Ad Soyad", phone: "Mobil Nömrə", date: "Tarix", time: "Saat", adult: "Böyük", child: "Uşaq", note: "Əlavə Qeyd", btn: "WhatsApp ilə bron et", na: "Max: 200 sm / 120 kq", nc: "Min: 10 yaş / 140 sm", rtl: false },
+            en: { alert: "Waiting for you on the track!", title: "Make a Reservation", name: "Full Name", phone: "Mobile Number", date: "Date", time: "Time", adult: "Adult", child: "Child", note: "Extra Note", btn: "Book via WhatsApp", na: "Max: 200 cm / 120 kg", nc: "Min: 10 yrs / 140 cm", rtl: false },
+            tr: { alert: "Pistte sizi bekliyoruz!", title: "Rezervasyon Yapın", name: "Ad Soyad", phone: "Cep Telefonu", date: "Tarih", time: "Saat", adult: "Yetişkin", child: "Çocuk", note: "Not", btn: "WhatsApp ile rezervasyon yap", na: "Max: 200 cm / 120 kg", nc: "Min: 10 yaş / 140 cm", rtl: false },
+            ru: { alert: "Ждём вас на треке!", title: "Забронировать", name: "Имя Фамилия", phone: "Мобильный", date: "Дата", time: "Время", adult: "Взрослый", child: "Ребенок", note: "Заметка", btn: "Бронь через WhatsApp", na: "Макс: 200 см / 120 кг", nc: "Мин: 10 лет / 140 см", rtl: false },
             ar: { alert: "نحن في انتظاركم على المضمار!", title: "قم بالحجز", name: "الاسم الكامل", phone: "رقم الجوال", date: "التاريخ", time: "الوقت", adult: "كبير", child: "طفل", note: "ملاحظة إضافية", btn: "احجز عبر الواتساب", na: "بحد أقصى: 200 سم / 120 كجم", nc: "على الأقل: 10 سنوات / 140 سم", rtl: true }
         };
 
-        function setDevice(mode) {
-            const wrapper = document.getElementById('content-wrapper');
-            document.querySelectorAll('.dev-btn').forEach(btn => btn.classList.remove('bg-[#e30613]'));
-            if (mode === 'mobile') wrapper.style.maxWidth = '450px';
-            else if (mode === 'tablet') wrapper.style.maxWidth = '800px';
-            else wrapper.style.maxWidth = '1280px';
-            document.getElementById(`btn-${mode}`).classList.add('bg-[#e30613]');
+        const languagePicker = document.getElementById('language-picker');
+        const languageTrigger = languagePicker.querySelector('summary');
+        const languageButtons = languagePicker.querySelectorAll('[data-language]');
+        const languageLabels = { az: 'Dil seçimi', en: 'Select language', tr: 'Dil seçin', ru: 'Выбор языка', ar: 'اختيار اللغة' };
+        const bookingHelp = {
+            az: 'Hazır mesajı WhatsApp-da göndərin. Komandamız bronu təsdiqləyəcək.',
+            en: 'Send the prepared message in WhatsApp. Our team will confirm your booking.',
+            tr: 'Hazır mesajı WhatsApp üzerinden gönderin. Ekibimiz rezervasyonunuzu onaylayacak.',
+            ru: 'Отправьте готовое сообщение в WhatsApp. Наша команда подтвердит бронирование.',
+            ar: 'أرسل الرسالة الجاهزة عبر واتساب. سيؤكد فريقنا الحجز.'
+        };
+        const stepperLabels = {
+            az: ['Böyük sayını azalt', 'Böyük sayını artır', 'Uşaq sayını azalt', 'Uşaq sayını artır'],
+            en: ['Fewer adults', 'More adults', 'Fewer children', 'More children'],
+            tr: ['Yetişkin sayısını azalt', 'Yetişkin sayısını artır', 'Çocuk sayısını azalt', 'Çocuk sayısını artır'],
+            ru: ['Меньше взрослых', 'Больше взрослых', 'Меньше детей', 'Больше детей'],
+            ar: ['تقليل عدد البالغين', 'زيادة عدد البالغين', 'تقليل عدد الأطفال', 'زيادة عدد الأطفال']
+        };
+        const stepButtons = document.querySelectorAll('.driver-stepper button');
+        document.querySelectorAll('.driver-stepper').forEach(stepper => {
+            const input = stepper.querySelector('input');
+            const decrease = stepper.querySelector('[data-step="down"]');
+            const increase = stepper.querySelector('[data-step="up"]');
+            const updateStepper = () => {
+                decrease.disabled = !(input.valueAsNumber > Number(input.min));
+            };
+            decrease.addEventListener('click', () => {
+                input.stepDown();
+                updateStepper();
+            });
+            increase.addEventListener('click', () => {
+                input.stepUp();
+                updateStepper();
+            });
+            input.addEventListener('input', updateStepper);
+            window.addEventListener('pageshow', updateStepper);
+            updateStepper();
+        });
+
+        const dateInput = document.getElementById('date');
+        const bakuDate = new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'Asia/Baku', year: 'numeric', month: '2-digit', day: '2-digit'
+        });
+        function updateMinimumDate() {
+            dateInput.min = bakuDate.format();
+        }
+        updateMinimumDate();
+        dateInput.addEventListener('focus', updateMinimumDate);
+        window.addEventListener('pageshow', updateMinimumDate);
+        const videoLabels = {
+            az: ['Videonu oynat', 'Videonu dayandır'],
+            en: ['Play video', 'Pause video'],
+            tr: ['Videoyu oynat', 'Videoyu duraklat'],
+            ru: ['Воспроизвести видео', 'Приостановить видео'],
+            ar: ['تشغيل الفيديو', 'إيقاف الفيديو مؤقتًا']
+        };
+        const heroVideo = document.getElementById('hero-video');
+        const videoToggle = document.getElementById('video-toggle');
+        const videoIcon = videoToggle.querySelector('i');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function updateVideoToggle() {
+            const labels = videoLabels[document.documentElement.lang];
+            videoToggle.setAttribute('aria-label', labels[heroVideo.paused ? 0 : 1]);
+            videoIcon.classList.toggle('fa-play', heroVideo.paused);
+            videoIcon.classList.toggle('fa-pause', !heroVideo.paused);
         }
 
+        videoToggle.addEventListener('click', () => {
+            if (heroVideo.paused) heroVideo.play().catch(updateVideoToggle);
+            else heroVideo.pause();
+        });
+        heroVideo.addEventListener('play', updateVideoToggle);
+        heroVideo.addEventListener('pause', updateVideoToggle);
+        reducedMotion.addEventListener('change', event => {
+            if (event.matches) heroVideo.pause();
+        });
+        if (!reducedMotion.matches) heroVideo.play().catch(updateVideoToggle);
+
         function changeLanguage(lang) {
-            document.querySelectorAll('.flag-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(`lang-${lang}`).classList.add('active');
+            document.documentElement.lang = lang;
+            document.getElementById('booking-help').textContent = bookingHelp[lang];
+            stepButtons.forEach((button, index) => button.setAttribute('aria-label', stepperLabels[lang][index]));
+            updateVideoToggle();
+            const code = lang.toUpperCase();
+            document.getElementById('language-code').textContent = code;
+            languageTrigger.setAttribute('aria-label', `${languageLabels[lang]} (${code})`);
+            languageButtons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.language === lang));
+            });
             const t = translations[lang];
             const container = document.getElementById('form-container');
-            if(t.rtl) container.classList.add('rtl'); else container.classList.remove('rtl');
+            container.dir = t.rtl ? 'rtl' : 'ltr';
             document.getElementById('hero-alert').innerText = t.alert;
             document.getElementById('form-title').innerText = t.title;
             document.getElementById('lbl-name').innerText = t.name;
@@ -214,8 +487,53 @@
             document.getElementById('note-child').innerText = t.nc;
         }
 
+        languageButtons.forEach(button => button.addEventListener('click', () => {
+            const lang = button.dataset.language;
+            changeLanguage(lang);
+            try { localStorage.setItem('bakukart-language', lang); } catch {}
+            languagePicker.open = false;
+            languageTrigger.focus();
+        }));
+        document.addEventListener('click', event => {
+            if (!languagePicker.contains(event.target)) languagePicker.open = false;
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && languagePicker.open) {
+                languagePicker.open = false;
+                languageTrigger.focus();
+            }
+        });
+        try {
+            const savedLanguage = localStorage.getItem('bakukart-language');
+            if (Object.hasOwn(translations, savedLanguage)) changeLanguage(savedLanguage);
+        } catch {}
+
+        const splash = document.getElementById('start-splash');
+        let showSplash = !reducedMotion.matches;
+        if (showSplash) {
+            try {
+                showSplash = sessionStorage.getItem('bakukart-branded-kart-intro-seen') !== '1';
+                sessionStorage.setItem('bakukart-branded-kart-intro-seen', '1');
+            } catch {}
+        }
+        if (showSplash) {
+            const dismissSplash = () => {
+                splash.hidden = true;
+                document.removeEventListener('pointerdown', dismissSplash);
+                document.removeEventListener('keydown', dismissSplash);
+            };
+            splash.addEventListener('animationend', event => {
+                if (event.target === splash) dismissSplash();
+            });
+            document.addEventListener('pointerdown', dismissSplash);
+            document.addEventListener('keydown', dismissSplash);
+            splash.hidden = false;
+        }
+
         function handleSubmit(e) {
             e.preventDefault();
+            updateMinimumDate();
+            if (!dateInput.reportValidity()) return;
             const nm = document.getElementById('full-name').value;
             const ph = document.getElementById('phone').value;
             const dt = document.getElementById('date').value;

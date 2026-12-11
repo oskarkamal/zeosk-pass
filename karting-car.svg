@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <defs>
+    <!-- glossy black plastic -->
+    <linearGradient id="plastic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#555b67"/>
+      <stop offset=".18" stop-color="#262a32"/>
+      <stop offset=".6" stop-color="#0d0f13"/>
+      <stop offset="1" stop-color="#040507"/>
+    </linearGradient>
+    <linearGradient id="plasticSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14161b"/>
+      <stop offset=".5" stop-color="#2a2e36"/>
+      <stop offset="1" stop-color="#101216"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f48"/><stop offset="1" stop-color="#0a0b0e"/>
+    </linearGradient>
+    <linearGradient id="redSwoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3d5a"/><stop offset="1" stop-color="#c3101f"/>
+    </linearGradient>
+    <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5b5b"/><stop offset=".45" stop-color="#d3202b"/><stop offset="1" stop-color="#6e0a14"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3340"/><stop offset=".5" stop-color="#0a0d13"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a404b"/><stop offset="1" stop-color="#14171c"/>
+    </linearGradient>
+    <linearGradient id="jeans" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5d82"/><stop offset="1" stop-color="#1f2b44"/>
+    </linearGradient>
+    <radialGradient id="tireGrad" cx=".38" cy=".35" r=".8">
+      <stop offset="0" stop-color="#2a2d34"/><stop offset=".6" stop-color="#121418"/><stop offset="1" stop-color="#050607"/>
+    </radialGradient>
+    <linearGradient id="rimMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#8b94a1"/><stop offset="1" stop-color="#3b414b"/>
+    </linearGradient>
+    <radialGradient id="rimFace" cx=".4" cy=".35" r=".8">
+      <stop offset="0" stop-color="#4b525d"/><stop offset="1" stop-color="#14171c"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blurS" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <!-- wheel, radius 100 (scaled when used) -->
+    <g id="wheel">
+      <circle r="100" fill="#050607"/>
+      <circle r="96" fill="url(#tireGrad)"/>
+      <circle r="90" fill="none" stroke="#2c3038" stroke-width="2"/>
+      <circle r="76" fill="none" stroke="#1d2026" stroke-width="2"/>
+      <path d="M-72 -62 A 95 95 0 0 1 28 -92" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/>
+      <circle r="58" fill="url(#rimFace)" stroke="url(#rimMetal)" stroke-width="8"/>
+      <circle r="44" fill="#12151a"/>
+      <g fill="#050607" stroke="#59616d" stroke-width="2">
+        <circle cx="0" cy="-30" r="9"/>
+        <circle cx="28.5" cy="-9.3" r="9"/>
+        <circle cx="17.6" cy="24.3" r="9"/>
+        <circle cx="-17.6" cy="24.3" r="9"/>
+        <circle cx="-28.5" cy="-9.3" r="9"/>
+      </g>
+      <circle r="14" fill="url(#rimMetal)"/>
+      <circle r="5" fill="#15181d"/>
+    </g>
+
+    <!-- chrome tubes -->
+    <path id="sideBar" d="M1016 436 Q1006 478 942 503 L610 507 Q520 508 468 498"/>
+    <path id="frontBar" d="M986 507 Q1048 507 1054 468 Q1056 434 1014 430"/>
+    <path id="rearBar" d="M272 436 Q222 438 220 472 Q220 504 264 508"/>
+    <path id="strutA" d="M942 503 L928 466"/>
+    <path id="strutB" d="M640 507 L632 470"/>
+    <path id="hoop" d="M388 484 L360 262 Q356 214 392 212 L418 214"/>
+  </defs>
+
+  <g transform="translate(-154 -91) scale(1.2)">
+    <!-- ground shadow -->
+    <ellipse cx="620" cy="541" rx="470" ry="17" fill="#000" opacity=".5" filter="url(#blur)"/>
+    <ellipse cx="330" cy="540" rx="82" ry="7" fill="#000" opacity=".55" filter="url(#blurS)"/>
+    <ellipse cx="810" cy="540" rx="72" ry="6" fill="#000" opacity=".55" filter="url(#blurS)"/>
+
+    <!-- rear bumper (behind wheel) -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#rearBar" stroke="#2a2f37" stroke-width="11"/>
+      <use href="#rearBar" stroke="#aab3be" stroke-width="8"/>
+      <use href="#rearBar" stroke="#f6f9fc" stroke-width="3" transform="translate(-1 -2)"/>
+    </g>
+
+    <!-- floor pan -->
+    <path d="M330 484 L820 488 L970 504 L330 514Z" fill="#07080a"/>
+
+    <!-- roll hoop -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#hoop" stroke="#050608" stroke-width="11"/>
+      <use href="#hoop" stroke="#3a3f49" stroke-width="3" transform="translate(-2 0)"/>
+    </g>
+
+    <!-- seat shell -->
+    <path d="M466 484 L384 486 C370 424 358 334 372 262 C378 240 398 232 412 246 C410 312 424 396 466 444Z" fill="url(#plastic)" stroke="#3a3f49" stroke-width="2"/>
+    <path d="M384 486 C372 424 364 336 376 268" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- driver thigh + shin -->
+    <path d="M452 452 L604 406" stroke="url(#jeans)" stroke-width="50" stroke-linecap="round"/>
+    <path d="M604 406 L706 452" stroke="url(#jeans)" stroke-width="40" stroke-linecap="round"/>
+    <path d="M458 436 L600 392" stroke="#9fb2d6" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- torso -->
+    <path d="M400 474 C388 410 388 330 402 276 C418 248 452 250 466 276 C476 320 478 392 506 452 L452 482Z" fill="url(#shirt)"/>
+    <path d="M412 292 C420 268 440 262 456 276" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/>
+    <!-- seat belt / harness strap -->
+    <path d="M410 284 L486 428" stroke="#0a0b0e" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+
+    <!-- side pod -->
+    <path d="M458 446 C468 424 520 424 574 426 L700 420 C730 420 748 432 752 450 L748 484 C742 494 724 496 700 496 L476 496 C458 492 452 470 458 446Z" fill="url(#plasticSide)" stroke="#000" stroke-width="2"/>
+    <path d="M474 438 C520 426 600 430 700 428 C724 428 740 436 744 446" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+    <!-- red swoosh -->
+    <path d="M462 478 C540 462 640 456 748 446 L750 462 C650 472 560 482 472 494Z" fill="url(#redSwoosh)"/>
+    <path d="M466 470 C546 454 646 448 746 438" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+    <!-- number plate -->
+    <rect x="486" y="434" width="64" height="34" rx="13" fill="#f6f6f0"/>
+    <path d="M486 447 Q486 434 500 434 L520 434 L498 468 Q486 466 486 454Z" fill="#ffd21f"/>
+    <text x="528" y="460" font-family="Arial Black, Arial, sans-serif" font-size="26" font-weight="900" font-style="italic" text-anchor="middle" fill="#101216">7</text>
+    <!-- Baku Karting side decal -->
+    <text x="650" y="473" font-family="Arial Black, Arial, sans-serif" font-size="30" font-weight="900" text-anchor="middle" textLength="187" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#131419" stroke-width="2" paint-order="stroke">BAKU KARTING</text>
+
+    <!-- nose cone -->
+    <path d="M700 436 C734 410 790 398 846 398 C906 400 952 420 986 456 C998 470 998 492 984 506 L716 506 C690 500 680 470 700 436Z" fill="url(#plastic)" stroke="#000" stroke-width="2"/>
+    <path d="M730 418 C790 398 866 398 920 418" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="4" stroke-linecap="round"/>
+    <!-- nose number strip -->
+    <path d="M748 411 C800 397 868 399 912 418 L906 427 C864 410 802 408 752 420Z" fill="#f7f7f2"/>
+    <path d="M888 410 L912 418 L906 427 L882 417Z" fill="#ffd21f"/>
+    <!-- red / yellow decals -->
+    <path d="M880 488 L988 474 L992 486 L884 500Z" fill="#d3131f"/>
+    <path d="M884 496 L992 484 L990 494 L890 505Z" fill="#ffc400"/>
+
+    <!-- steering column -->
+    <path d="M706 440 L660 330" stroke="#0a0b0e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M704 436 L659 330" stroke="#6a727e" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- arms -->
+    <path d="M434 290 L530 364" stroke="#1d2128" stroke-width="32" stroke-linecap="round"/>
+    <path d="M530 364 L650 324" stroke="#15181d" stroke-width="25" stroke-linecap="round"/>
+    <path d="M440 276 L528 348" stroke="#fff" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- steering wheel -->
+    <g transform="translate(656 322) rotate(-22)">
+      <ellipse rx="11" ry="46" fill="none" stroke="#06070a" stroke-width="10"/>
+      <ellipse rx="9" ry="44" fill="none" stroke="#4a505b" stroke-width="1.5" transform="translate(-2 -1)"/>
+      <circle r="8" fill="#16191f" stroke="#59616d" stroke-width="2"/>
+    </g>
+    <!-- glove -->
+    <ellipse cx="654" cy="318" rx="14" ry="12" fill="#0c0d10"/>
+    <path d="M644 312 Q654 304 664 312" fill="none" stroke="#5a606b" stroke-width="2"/>
+
+    <!-- helmet -->
+    <path d="M386 216 C380 160 420 138 456 150 C488 160 496 196 490 226 L494 248 C482 262 460 262 438 256 L406 254 C392 246 388 232 386 216Z" fill="url(#helmet)" stroke="#16080b" stroke-width="3"/>
+    <path d="M396 176 C418 150 460 152 480 176" fill="none" stroke="#0e0f13" stroke-width="12" stroke-linecap="round"/>
+    <path d="M446 192 C472 184 494 198 492 216 L490 230 C472 234 454 230 442 222Z" fill="url(#visor)" stroke="#000" stroke-width="2"/>
+    <path d="M452 196 C468 192 482 198 486 206" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M398 190 C404 168 424 154 440 152" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M440 256 L494 250 L490 262 L444 266Z" fill="#12141a"/>
+
+    <!-- wheels -->
+    <use href="#wheel" transform="translate(330 468) scale(.72)"/>
+    <use href="#wheel" transform="translate(810 478) scale(.62)"/>
+
+    <!-- side + front chrome bumpers -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#strutA" stroke="#2a2f37" stroke-width="8"/>
+      <use href="#strutA" stroke="#aab3be" stroke-width="5"/>
+      <use href="#strutB" stroke="#2a2f37" stroke-width="8"/>
+      <use href="#strutB" stroke="#aab3be" stroke-width="5"/>
+      <use href="#sideBar" stroke="#2a2f37" stroke-width="11"/>
+      <use href="#sideBar" stroke="#aab3be" stroke-width="8"/>
+      <use href="#sideBar" stroke="#f6f9fc" stroke-width="3" transform="translate(0 -2)"/>
+      <use href="#frontBar" stroke="#2a2f37" stroke-width="11"/>
+      <use href="#frontBar" stroke="#aab3be" stroke-width="8"/>
+      <use href="#frontBar" stroke="#f6f9fc" stroke-width="3" transform="translate(-2 -1)"/>
+    </g>
+  </g>
+</svg>
